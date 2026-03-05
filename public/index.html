@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Push Demo PWA</title>
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <style>
+      :root {
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        padding: 2rem;
+      }
+      main {
+        max-width: 720px;
+        width: 100%;
+        background: rgba(15, 23, 42, 0.9);
+        border-radius: 16px;
+        padding: 2rem;
+        box-shadow: 0 20px 60px rgba(2, 6, 23, 0.7);
+      }
+      h1 {
+        margin-top: 0;
+        font-size: 1.8rem;
+      }
+      section {
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+      button, input, textarea {
+        font: inherit;
+      }
+      button {
+        background: #38bdf8;
+        color: #0f172a;
+        border: none;
+        padding: 0.75rem 1.25rem;
+        border-radius: 9999px;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      button[disabled] {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .status {
+        margin-top: 0.75rem;
+        font-size: 0.95rem;
+      }
+      .status.success {
+        color: #4ade80;
+      }
+      .status.error {
+        color: #f87171;
+      }
+      textarea {
+        width: 100%;
+        min-height: 120px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 0.75rem;
+        background: rgba(15, 23, 42, 0.6);
+        color: inherit;
+      }
+      footer {
+        text-align: center;
+        opacity: 0.7;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Push Notifications PWA</h1>
+      <p>
+        Install this PWA on your iPhone (Safari → Share → Add to Home Screen) and grant notifications to see Web Push on iOS 16.4+.
+      </p>
+
+      <section>
+        <h2>Notification opt-in</h2>
+        <p>Tap the button below to register for push notifications.</p>
+        <button id="subscribe-btn">Enable Push Notifications</button>
+        <div id="permission-status" class="status">Waiting for your action…</div>
+      </section>
+
+      <section>
+        <h2>Admin panel</h2>
+        <p>Send a broadcast notification to every subscribed device.</p>
+        <form id="admin-form">
+          <textarea id="admin-message" placeholder="What should the notification say?"></textarea>
+          <div style="margin-top: 1rem; display: flex; gap: 1rem;">
+            <button type="submit">Send Notification</button>
+          </div>
+        </form>
+        <div id="admin-status" class="status">No messages sent yet.</div>
+      </section>
+
+      <footer>
+        Built with TypeScript, Express, and the Web Push API.
+      </footer>
+    </main>
+
+    <script type="module" src="/assets/main.js"></script>
+  </body>
+</html>
